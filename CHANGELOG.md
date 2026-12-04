@@ -287,6 +287,12 @@ Keys work as before. The Settings tab Subscriptions is now Keys. A machine joins
   use up its tree. A delivery past a cap is not made; `delivery.refused` in its session says why.
 
 ### Fixed
+- **GitLab, Hugging Face, npm, Slack and Stripe tokens in error text are hidden.** A failed
+  `git push`, model download or `npm publish` prints its token in the error, and its turn's
+  `error_tail` kept it whole: their prefixes were not in the table. Now `glpat-` `gldt-` `glrt-`
+  `glptt-`, `hf_`, `npm_`, Slack's `xoxb-` `xoxp-` `xoxa-` `xoxr-` `xoxe-` `xoxs-` `xoxo-` and
+  Stripe's `sk_live_` `sk_test_` `rk_live_` `rk_test_` are hidden in error text. Names such as
+  `hf_hub_download` and `npm_config_cache` are left as they are.
 - A vendor's refusal can quote the key it was sent. AgentBus now hides known keys in the error
   text and other vendor and tool text it writes to its record and kept request bodies. SECURITY.md,
   "How keys are hidden in the record", lists the exact rules. Reported privately by umar418.

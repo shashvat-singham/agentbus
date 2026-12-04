@@ -66,6 +66,18 @@ func TestHidesEachShape(t *testing.T) {
 		{"a JWT with line breaks in its JSON", "refused ewogICJhbGciOiAibm9uZSIKfQ.ewogICJzdWIiOiAieCIKfQ. now", "ewogICJzdWIiOiAieCIKfQ", " now"},
 		{"a key after x-api-key, a semicolon after it", "invalid x-api-key sk-ant-api03-FAKEfake0123456789; you sent", "FAKEfake0123456789", "invalid x-api-key [hidden]; you sent"},
 		{"api-key header", "api-key=FAKEazure0123 rejected", "FAKEazure0123", " rejected"},
+		{"GitLab personal", "remote: HTTP Basic: Access denied for glpat-FAKEfake0123456789Abcd",
+			"glpat-FAKEfake0123456789", "remote: HTTP Basic: Access denied for "},
+		{"Hugging Face", "401 Client Error: Invalid token hf_FAKEfake0123456789FAKEfake0123456789",
+			"hf_FAKEfake0123456789", "401 Client Error: Invalid token "},
+		{"npm", "npm ERR! 401 Unauthorized - token npm_FAKEfake0123456789FAKEfake0123456789ab expired",
+			"npm_FAKEfake0123456789", " expired"},
+		{"Slack bot", "slack: invalid_auth for xoxb-1234567890-1234567890123-FAKEfake0123456789",
+			"FAKEfake0123456789", "slack: invalid_auth for "},
+		{"Stripe live", "Invalid API Key provided: sk_live_FAKEfake0123456789FAKEfake",
+			"sk_live_FAKEfake0123456789", "Invalid API Key provided: "},
+		{"Stripe restricted", "rk_test_FAKEfake0123456789FAKEfake was rejected",
+			"rk_test_FAKEfake0123456789", " was rejected"},
 	} {
 		got := String(c.in)
 		if strings.Contains(got, c.key) || !strings.Contains(got, Marker) || !strings.Contains(got, c.keep) {
@@ -104,6 +116,9 @@ func TestOrdinaryTextPassesUnchanged(t *testing.T) {
 		"request rejected: max_tokens=4096 is more than this model allows",
 		"usage: input_tokens: 5, output_tokens: 1",
 		"Bearer tokens and Basic authentication are both refused",
+		"hf_hub_download failed: npm_config_cache is not writable",
+		"see sk_live_ and rk_test_ in the Stripe docs; xoxb- tokens start so",
+		"glpat- tokens expire after a year",
 		"",
 	} {
 		if got := String(s); got != s {
@@ -136,6 +151,11 @@ func TestEveryShapeIsTested(t *testing.T) {
 		"an xAI key":           "xai-FAKEfake0123456789FAKEfake",
 		"a GitHub token":       "ghp_FAKEfake0123456789FAKEfake0123456789",
 		"an AWS access key id": "AKIAIOSFODNN7EXAMPLE",
+		"a GitLab token":       "glpat-FAKEfake0123456789Abcd",
+		"a Hugging Face token": "hf_FAKEfake0123456789FAKEfake0123456789",
+		"an npm token":         "npm_FAKEfake0123456789FAKEfake0123456789ab",
+		"a Slack token":        "xoxb-1234567890-FAKEfake0123456789",
+		"a Stripe key":         "sk_live_FAKEfake0123456789FAKEfake",
 		"a JWT":                "eyJhbGciOiJub25lIn0.eyJzdWIiOiJmYWtlIn0.",
 		"an AgentBus token":    "abt_0123456789abcdef0123456789abcdef",
 	}

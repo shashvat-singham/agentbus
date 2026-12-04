@@ -97,8 +97,10 @@ escapes, or JSON written as text inside another JSON string.
 There, also hidden:
 
 - **A known prefix:** `sk-ant-`, `sk-or-`, `sk-` (16 or more characters after it), `AIza`, `xai-`,
-  GitHub's `ghp_` `gho_` `ghs_` `ghu_` `ghr_` and `github_pat_`, AWS's `AKIA` and `ASIA`, a JWT, and
-  AgentBus's `abe_` `abq_` `abr_` `abs_` `abt_` `abm_`.
+  GitHub's `ghp_` `gho_` `ghs_` `ghu_` `ghr_` and `github_pat_`, AWS's `AKIA` and `ASIA`, GitLab's
+  `glpat-` `gldt-` `glrt-` `glptt-`, Hugging Face's `hf_`, npm's `npm_`, Slack's `xoxb-` `xoxp-`
+  `xoxa-` `xoxr-` `xoxe-` `xoxs-` `xoxo-`, Stripe's `sk_live_` `sk_test_` `rk_live_` `rk_test_`, a
+  JWT, and AgentBus's `abe_` `abq_` `abr_` `abs_` `abt_` `abm_`.
 - **A value after a label** and `:` or `=`: `api_key`, `access_key`, `secret_key` and
   `private_key` (with `_`, `-` or nothing between the words), `secret`, `password`, `cookie` and
   `credential` (each also plural), and `token`, `passwd` and `authorization`. The label may be

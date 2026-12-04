@@ -56,6 +56,19 @@ var Shapes = []Shape{
 	{"a GitHub token", regexp.MustCompile(`\b(?:gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,})`)},
 	// A long-term (AKIA) or temporary (ASIA) access key id.
 	{"an AWS access key id", regexp.MustCompile(`\b(?:AKIA|ASIA)[0-9A-Z]{16}\b`)},
+	// GitLab personal (glpat-), deploy (gldt-), runner (glrt-) and pipeline
+	// trigger (glptt-) tokens.
+	{"a GitLab token", regexp.MustCompile(`\bgl(?:pat|dt|rt|ptt)-[A-Za-z0-9_-]{20,}`)},
+	// hf_ then 34 letters and digits. hf_hub_download and the like have an
+	// underscore inside the run, so they are left alone.
+	{"a Hugging Face token", regexp.MustCompile(`\bhf_[A-Za-z0-9]{30,}`)},
+	// npm_ then 36 letters and digits; npm_config_cache is left alone.
+	{"an npm token", regexp.MustCompile(`\bnpm_[A-Za-z0-9]{30,}`)},
+	// Bot (xoxb-), user (xoxp-), app (xoxa-), refresh (xoxr-), config (xoxe-)
+	// and legacy (xoxs-, xoxo-) tokens.
+	{"a Slack token", regexp.MustCompile(`\bxox[abeoprs]-[A-Za-z0-9-]{10,}`)},
+	// Secret (sk_) and restricted (rk_) keys, live or test.
+	{"a Stripe key", regexp.MustCompile(`\b(?:sk|rk)_(?:live|test)_[A-Za-z0-9]{16,}`)},
 	// Header and claims are base64url JSON objects. "{" then a quote or a
 	// space encodes as ey, "{" then a line break or a tab as ew (RFC 7519
 	// allows the white space). The signature may be empty (alg none).
